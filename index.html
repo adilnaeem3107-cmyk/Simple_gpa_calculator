@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>gpa_calculator</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background: #f0f8ff;
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+    }
+    .container {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        width: 100%;
+        max-width: 450px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+    h1 {
+        text-align: center;
+        color: #ff69b4;
+        font-family: 'Comic Sans MS', cursive;
+        text-transform: lowercase;
+    }
+    .subject {
+        margin: 8px 0;
+    }
+    .subject input {
+        width: 60px;
+        margin-left: 5px;
+    }
+    #gpaMeter {
+        height: 30px;
+        width: 100%;
+        background: #eee;
+        border-radius: 15px;
+        margin-top: 15px;
+        overflow: hidden;
+    }
+    #gpaFill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #ff4d4d, #ffb84d, #4dff4d);
+        text-align: center;
+        color: black;
+        line-height: 30px;
+        font-weight: bold;
+        border-radius: 15px;
+        transition: width 0.5s ease;
+    }
+    #grade {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+    }
+    #contact {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 16px;
+    }
+    #contact a {
+        color:#0077b6;
+        text-decoration:none;
+        font-weight:bold;
+    }
+    #creator {
+        text-align: center;
+        margin-top: 5px;
+        font-size: 14px;
+        color:#555;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>gpa_calculator</h1>
+    
+    <div class="subject">Sub 1: Marks <input type="number" id="m1" min="0" max="100"> CH <input type="number" id="c1" min="1" max="5"></div>
+    <div class="subject">Sub 2: Marks <input type="number" id="m2" min="0" max="100"> CH <input type="number" id="c2" min="1" max="5"></div>
+    <div class="subject">Sub 3: Marks <input type="number" id="m3" min="0" max="100"> CH <input type="number" id="c3" min="1" max="5"></div>
+    <div class="subject">Sub 4: Marks <input type="number" id="m4" min="0" max="100"> CH <input type="number" id="c4" min="1" max="5"></div>
+    <div class="subject">Sub 5: Marks <input type="number" id="m5" min="0" max="100"> CH <input type="number" id="c5" min="1" max="5"></div>
+    <div class="subject">Sub 6: Marks <input type="number" id="m6" min="0" max="100"> CH <input type="number" id="c6" min="1" max="5"></div>
+    <div class="subject">Sub 7: Marks <input type="number" id="m7" min="0" max="100"> CH <input type="number" id="c7" min="1" max="5"></div>
+    <div class="subject">Sub 8: Marks <input type="number" id="m8" min="0" max="100"> CH <input type="number" id="c8" min="1" max="5"></div>
+    
+    <div id="gpaMeter"><div id="gpaFill">0.00</div></div>
+    <div id="grade">Grade: -</div>
+    
+    <div id="contact">
+        <a href="https://wa.me/923144140833" target="_blank">
+            Contact: WhatsApp
+        </a>
+    </div>
+    <div id="creator">Created by: Muhammad Adil</div>
+</div>
+
+<script>
+function gradePoint(marks) {
+    if (marks >= 85) return 4.0;
+    else if (marks >= 80) return 3.7;
+    else if (marks >= 75) return 3.3;
+    else if (marks >= 70) return 3.0;
+    else if (marks >= 65) return 2.7;
+    else if (marks >= 60) return 2.3;
+    else if (marks >= 55) return 2.0;
+    else if (marks >= 50) return 1.7;
+    else return 0.0;
+}
+
+function letterGrade(gpa) {
+    if (gpa >= 3.7) return "A+";
+    else if (gpa >= 3.3) return "A";
+    else if (gpa >= 3.0) return "B+";
+    else if (gpa >= 2.7) return "B";
+    else if (gpa >= 2.3) return "C+";
+    else if (gpa >= 2.0) return "C";
+    else if (gpa >= 1.7) return "D";
+    else return "F";
+}
+
+function calculateGPA() {
+    let totalQP = 0;
+    let totalCH = 0;
+    for (let i=1; i<=8; i++){
+        let marks = Number(document.getElementById("m"+i).value);
+        let ch = Number(document.getElementById("c"+i).value);
+        if (!isNaN(marks) && !isNaN(ch)) {
+            let gp = gradePoint(marks);
+            totalQP += gp * ch;
+            totalCH += ch;
+        }
+    }
+    let gpa = totalCH > 0 ? (totalQP/totalCH).toFixed(2) : 0.00;
+    document.getElementById("gpaFill").style.width = (gpa/4*100) + "%";
+    document.getElementById("gpaFill").textContent = gpa;
+    document.getElementById("grade").textContent = "Grade: " + letterGrade(gpa);
+}
+
+// Real-time calculation when input changes
+for (let i=1; i<=8; i++){
+    document.getElementById("m"+i).addEventListener("input", calculateGPA);
+    document.getElementById("c"+i).addEventListener("input", calculateGPA);
+}
+
+// Initial calculation
+calculateGPA();
+</script>
+
+</body>
+  </html>
